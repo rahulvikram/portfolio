@@ -4,6 +4,7 @@ import odot from "../assets/company-logos/odot.png";
 import osu from "../assets/company-logos/osu.png";
 import osucoe from "../assets/company-logos/osucoe.png";
 import viasat from "../assets/company-logos/viasat.jpg";
+import capLogo from "../assets/inline-sections/cap.png";
 
 type Role = Readonly<{
     title: string
@@ -136,7 +137,7 @@ function RoleDetails({ role, subtitle }: Readonly<{ role: Role; subtitle?: strin
 
 export function Work() {
     return (
-        <Section id="my-work" title="Work">
+        <Section id="my-work" title="Work" logo={capLogo}>
             <ul className="divide-y divide-border">
                 {companies.map((company) => (
                     <li key={company.name} className="py-6 first:pt-0 last:pb-0">

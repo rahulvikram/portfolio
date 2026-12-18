@@ -4,6 +4,7 @@ import { Link } from "react-router-dom"
 import { useState, type MouseEvent } from "react"
 import { Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { BackgroundToggle } from "@/components/background-toggle"
 
 type NavField = {
   name: string
@@ -67,7 +68,10 @@ export function Navbar() {
             ))}
           </div>
 
-          <ThemeToggle />
+          <div className="flex items-center gap-4">
+            <BackgroundToggle />
+            <ThemeToggle />
+          </div>
 
           <button
             type="button"

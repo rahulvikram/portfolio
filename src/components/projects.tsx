@@ -13,10 +13,11 @@ import rf from "../assets/project-photos/rf.png";
 import consensus from "../assets/project-photos/consensus.png";
 import brainch from "../assets/project-photos/brainch.png";
 import stride from "../assets/project-photos/stride.png";
+import arcLogo from "../assets/inline-sections/arc.webp";
 
 export function Projects() {
     return (
-        <Section id="projects" title="Projects">
+        <Section id="projects" title="Projects" logo={arcLogo} logoClassName="dark:invert">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <ProjectCard
                     title="Stride Defense"

@@ -1,9 +1,10 @@
 import { Section } from "./section";
 import { SkillCard } from "./cards/skillCard";
+import bwLogo from "../assets/inline-sections/bw.webp";
 
 export function Skills() {
     return (
-        <Section id="skills" title="Technical Skills">
+        <Section id="skills" title="Technical Skills" logo={bwLogo}>
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
                 <SkillCard
                     title="Programming Languages"

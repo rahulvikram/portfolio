@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 import { socialLinks } from "@/lib/social"
 import me from "../assets/me.jpg"
+import logo from "../assets/alt-andor.png"
 import Resume from "../assets/Resume.pdf"
 import { handleHover } from "@/lib/confetti"
 
@@ -21,7 +22,10 @@ export function Landing() {
       />
 
       <div>
-        <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">Rahul Vikram</h1>
+        <h1 className="flex items-center gap-3 text-3xl font-medium tracking-tight sm:text-4xl">
+          <img src={logo} alt="" aria-hidden="true" className="h-7 w-7 sm:h-7 sm:w-7" />
+          Rahul Vikram
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           full-stack software engineer. interests: distributed systems and photography.
         </p>

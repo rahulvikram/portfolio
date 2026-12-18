@@ -1,8 +1,9 @@
 import { Section } from "./section"
+import aboutLogo from "../assets/inline-sections/about.png"
 
 export function About() {
     return (
-      <Section id="about-me" title="About">
+      <Section id="about-me" title="About" logo={aboutLogo} logoClassName="dark:invert">
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
           <p>
               welcome to my personal website!

@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowUpRight } from "lucide-react"
 import { TechTags } from "../tech-tags"
 import { handleHover } from "@/lib/confetti"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
@@ -30,7 +31,7 @@ export function ProjectCard({
   const content = (
     <>
       {image && (
-        <div className="relative mb-3 h-36 w-full overflow-hidden rounded-sm">
+        <div className="relative h-36 w-full overflow-hidden rounded-t-xl">
           <img
             src={image}
             alt={title}
@@ -59,13 +60,18 @@ export function ProjectCard({
           </Tooltip>
         </span>
       )}
-      <h3 className="text-sm font-medium">{title}</h3>
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
-      <TechTags items={technologies} className="mt-3" />
+      <div className="p-4">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-sm font-medium">{title}</h3>
+          {link && <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
+        </div>
+        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <TechTags items={technologies} className="mt-3" />
+      </div>
     </>
   )
 
-  const className = `flex h-full flex-col border border-border bg-card p-4 transition-[color,box-shadow,border-color]${
+  const className = `flex h-full flex-col rounded-xl border border-border bg-card transition-[color,box-shadow,border-color]${
     winner ? " award-card" : ""
   }`
 

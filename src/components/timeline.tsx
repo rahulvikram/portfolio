@@ -10,6 +10,7 @@ import viasat from "../assets/company-logos/viasat.jpg"
 import dubhacks from "../assets/timeline/dubhacks.jpeg"
 import capstone from "../assets/timeline/capstone.jpg"
 import peak from "../assets/timeline/peak.jpeg"
+import drLogo from "../assets/inline-sections/dr.webp"
 
 // brand gradients: Viasat blue/green (brand guide), OSU Beaver Orange, ODOT orange
 // University of Washington purple + metallic gold
@@ -268,7 +269,7 @@ export function Timeline() {
     const navButton = "flex size-7 items-center justify-center border border-border bg-card text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
 
     return (
-        <Section id="timeline" title="Timeline">
+        <Section id="timeline" title="Timeline" logo={drLogo}>
             <div className="mb-4 flex items-center justify-between">
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 🌀 scroll to time travel<ArrowRight className="size-3" aria-hidden />
