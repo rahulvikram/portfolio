@@ -48,6 +48,20 @@ const companies: Company[] = [
         ],
     },
     {
+        name: "Oregon Department of Transportation",
+        link: "https://odot.oregon.gov/",
+        logo: odot,
+        roles: [
+            {
+                title: "Software Engineering Intern",
+                period: "June 2025 - August 2025",
+                description:
+                    "Upgrading VSL platform features, refactoring Vue.js & .NET Razor views, and writing SQL migration scripts to automate ETL pipeline workflows for TOCS maintenance.",
+                technologies: ["React", "TypeScript", "Vue", "C#", ".NET", "Git", "MySQL", "SQL Server", "Azure DevOps"],
+            },
+        ],
+    },
+    {
         name: "OSU Center for Applied Systems and Software",
         link: "https://cass.oregonstate.edu/",
         logo: osu,
@@ -63,20 +77,6 @@ const companies: Company[] = [
                 description:
                     "Developing scholarship administration system for OSU Foundation, leading Swift 6 migration of iOS seed analysis app, and modernizing Docker deployment workflows for an energy research platform.",
                 technologies: ["React", "TypeScript", "C#", "SQL Server", "EF Core", "ASP.NET", "Azure", "Docker", "Cypress", "Git", "GitHub", "Azure DevOps", "Swift", "Xcode"],
-            },
-        ],
-    },
-    {
-        name: "Oregon Department of Transportation",
-        link: "https://odot.oregon.gov/",
-        logo: odot,
-        roles: [
-            {
-                title: "Software Engineering Intern",
-                period: "June 2025 - August 2025",
-                description:
-                    "Upgrading VSL platform features, refactoring Vue.js & .NET Razor views, and writing SQL migration scripts to automate ETL pipeline workflows for TOCS maintenance.",
-                technologies: ["React", "TypeScript", "Vue", "C#", ".NET", "Git", "MySQL", "SQL Server", "Azure DevOps"],
             },
         ],
     },

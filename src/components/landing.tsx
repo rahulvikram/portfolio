@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react"
 import { socialLinks } from "@/lib/social"
 import me from "../assets/me.jpg"
-import logo from "../assets/alt-andor.png"
 import Resume from "../assets/Resume.pdf"
 import { handleHover } from "@/lib/confetti"
 
