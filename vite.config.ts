@@ -50,9 +50,11 @@ function formatShutterSpeed(seconds: number): string {
 
 function convertToJpeg(srcPath: string): string {
   const destPath = srcPath.replace(/\.[^.]+$/, '.jpg')
+  // Converted JPEGs are committed. Only re-convert on macOS (sips is macOS-only);
+  // in CI a fresh clone's mtimes are arbitrary and would trigger a sips call that fails.
   const needsConvert =
     !fs.existsSync(destPath) ||
-    fs.statSync(srcPath).mtimeMs > fs.statSync(destPath).mtimeMs
+    (process.platform === 'darwin' && fs.statSync(srcPath).mtimeMs > fs.statSync(destPath).mtimeMs)
 
   if (needsConvert) {
     execSync(
@@ -78,13 +80,14 @@ async function makeVariants(
   const { default: sharp } = await import('sharp')
   const outDir = path.join(variantsDir, folder)
   fs.mkdirSync(outDir, { recursive: true })
-  const srcMtime = fs.statSync(srcPath).mtimeMs
   const urls = {} as Record<Variant, string>
 
   for (const [variant, size] of Object.entries(VARIANTS) as [Variant, number][]) {
     const file = `${id}-${variant}.webp`
     const outPath = path.join(outDir, file)
-    if (!fs.existsSync(outPath) || fs.statSync(outPath).mtimeMs < srcMtime) {
+    // Existence check only, so the CI cache survives fresh-clone mtimes.
+    // shortcut: replacing a photo under the same filename needs its variants deleted by hand.
+    if (!fs.existsSync(outPath)) {
       await sharp(srcPath)
         .rotate() // apply EXIF orientation before EXIF is dropped
         .resize(size, size, { fit: 'inside', withoutEnlargement: true })
