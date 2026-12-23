@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated photo thumbnails (vite.config.ts)
+public/photo-variants

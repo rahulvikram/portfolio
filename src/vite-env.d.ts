@@ -4,6 +4,8 @@ declare module 'virtual:photo-data' {
   interface Photo {
     id: string
     url: string
+    thumbUrl: string
+    previewUrl: string
     alt: string
     camera: string
     lens: string

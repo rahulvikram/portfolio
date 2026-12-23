@@ -2,7 +2,9 @@ import locationData from 'virtual:photo-data'
 
 export interface Photo {
   id: string
-  url: string
+  url: string // original, used for download
+  thumbUrl: string
+  previewUrl: string
   alt: string
   camera: string
   lens: string

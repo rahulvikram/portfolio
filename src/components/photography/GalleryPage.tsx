@@ -72,7 +72,7 @@ export function FigmaGalleryPage() {
               className="group relative cursor-pointer overflow-hidden bg-muted"
             >
               <img
-                src={photo.url}
+                src={photo.thumbUrl}
                 alt={photo.alt}
                 className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 loading="lazy"

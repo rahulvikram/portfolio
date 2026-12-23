@@ -64,7 +64,40 @@ function convertToJpeg(srcPath: string): string {
   return destPath
 }
 
-async function buildPhotoData(photosDir: string): Promise<string> {
+// Long-edge pixel sizes. thumb: grid and cover cards. preview: the modal.
+// The original file is kept only for the download button.
+const VARIANTS = { thumb: 800, preview: 1800 } as const
+type Variant = keyof typeof VARIANTS
+
+async function makeVariants(
+  srcPath: string,
+  folder: string,
+  id: string,
+  variantsDir: string,
+): Promise<Record<Variant, string>> {
+  const { default: sharp } = await import('sharp')
+  const outDir = path.join(variantsDir, folder)
+  fs.mkdirSync(outDir, { recursive: true })
+  const srcMtime = fs.statSync(srcPath).mtimeMs
+  const urls = {} as Record<Variant, string>
+
+  for (const [variant, size] of Object.entries(VARIANTS) as [Variant, number][]) {
+    const file = `${id}-${variant}.webp`
+    const outPath = path.join(outDir, file)
+    if (!fs.existsSync(outPath) || fs.statSync(outPath).mtimeMs < srcMtime) {
+      await sharp(srcPath)
+        .rotate() // apply EXIF orientation before EXIF is dropped
+        .resize(size, size, { fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: variant === 'thumb' ? 72 : 82 })
+        .toFile(outPath)
+    }
+    urls[variant] = `/photo-variants/${folder}/${file}`
+  }
+
+  return urls
+}
+
+async function buildPhotoData(photosDir: string, variantsDir: string): Promise<string> {
   let exifr: { parse: (typeof import('exifr'))['parse'] } | null = null
   try {
     const mod = await import('exifr')
@@ -107,6 +140,8 @@ async function buildPhotoData(photosDir: string): Promise<string> {
     const photos: Array<{
       id: string
       url: string
+      thumbUrl: string
+      previewUrl: string
       alt: string
       camera: string
       lens: string
@@ -140,11 +175,11 @@ async function buildPhotoData(photosDir: string): Promise<string> {
         const exifFields = ['Make', 'Model', 'LensModel', 'FocalLength', 'FNumber', 'ExposureTime', 'ISO'] as const
         let parsed = null
         try {
-          parsed = await exifr.parse(filePath, { pick: [...exifFields] })
+          parsed = await exifr.parse(fs.readFileSync(filePath), { pick: [...exifFields] })
         } catch {
           // Original unreadable (e.g. HEIC) — try the converted JPEG
           if (isRaw) {
-            try { parsed = await exifr.parse(servablePath, { pick: [...exifFields] }) } catch {}
+            try { parsed = await exifr.parse(fs.readFileSync(servablePath), { pick: [...exifFields] }) } catch {}
           }
         }
         if (parsed) {
@@ -157,9 +192,14 @@ async function buildPhotoData(photosDir: string): Promise<string> {
         }
       }
 
+      // servablePath: sharp's prebuilt binaries can't read HEIC/DNG, so resize the converted JPEG
+      const variants = await makeVariants(servablePath, folder, id, variantsDir)
+
       photos.push({
         id,
         url: `/photos/${folder}/${servableFile}`,
+        thumbUrl: variants.thumb,
+        previewUrl: variants.preview,
         alt: filenameToAlt(file),
         camera,
         lens,
@@ -176,7 +216,7 @@ async function buildPhotoData(photosDir: string): Promise<string> {
       id: folder,
       name,
       year,
-      coverImage: photos[0].url,
+      coverImage: photos[0].thumbUrl,
       photos,
     })
   }
@@ -188,6 +228,8 @@ function photoDataPlugin(): Plugin {
   const virtualModuleId = 'virtual:photo-data'
   const resolvedId = '\0' + virtualModuleId
   const photosDir = path.resolve(__dirname, 'public/photos')
+  // Generated, gitignored. Lives in public/ so dev serves it and the build copies it to dist.
+  const variantsDir = path.resolve(__dirname, 'public/photo-variants')
 
   return {
     name: 'photo-data',
@@ -198,7 +240,7 @@ function photoDataPlugin(): Plugin {
 
     async load(id: string) {
       if (id !== resolvedId) return
-      return buildPhotoData(photosDir)
+      return buildPhotoData(photosDir, variantsDir)
     },
 
     configureServer(server: ViteDevServer) {

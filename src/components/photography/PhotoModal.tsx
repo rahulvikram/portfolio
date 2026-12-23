@@ -86,7 +86,7 @@ export function PhotoModal({ photos, initialIndex, onClose }: Readonly<PhotoModa
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.05 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            src={currentPhoto.url}
+            src={currentPhoto.previewUrl}
             alt={currentPhoto.alt}
             className="max-h-[60vh] w-auto object-contain"
           />
