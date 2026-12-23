@@ -45,10 +45,15 @@ const cassFiles = photosIn(
     import.meta.glob<string>("../assets/timeline/cass/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" }),
 )
 const cassPhotos = cassFiles.length ? cassFiles : placeholders(6) // placeholders until photos are added to timeline/cass/
+const osuPhotos = photosIn(
+    import.meta.glob<string>("../assets/timeline/osu/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" }),
+)
+
 
 // newest first: scrolling right goes back in time
 const entries: Entry[] = [
-    { date: "March 2027", kind: "milestone", company: "viasat", title: "Started at Viasat", subtitle: "Full-Stack Software Engineer" },
+    { date: "March 2027", kind: "milestone", company: "viasat", title: "Started Full-Time at Viasat", subtitle: "Full-Stack Software Engineer" },
+    { date: "March 2027", kind: "milestone", company: "cass", title: "Graduated from OSU", subtitle: "B.S. in Computer Science" },
     { date: "October 2026", kind: "photo", gradient: uwGradient, image: dubhacks, link: "https://github.com/Jakhangir18/Dubhacks2026", title: "Won 1st place in the Gemini track @ DubHacks 2026!" },
     { date: "June 2026 - September 2026", kind: "photo", company: "viasat", title: "Summer in San Diego ☀️ 🏖️ 🌴", gallery: viasatPhotos },
     { date: "June 2026", kind: "milestone", company: "viasat", title: "Joined Viasat", subtitle: "Full-Stack Software Engineer Intern" },
@@ -59,6 +64,8 @@ const entries: Entry[] = [
     { date: "January 2025", kind: "photo", company: "cass", title: "Interning at the Center for Applied Systems and Software.", gallery: cassPhotos },
     { date: "January 2025", kind: "milestone", company: "cass", title: "Joined CASS", subtitle: "Software Engineering Intern" },
     { date: "October 2024", kind: "milestone", company: "star", title: "Joined STAR Lab", subtitle: "Applied AI Research Intern" },
+    { date: "January 2024", kind: "photo", gradient: osuGradient, title: "🔒 Studying hard...", gallery: osuPhotos },
+    { date: "September 2023", kind: "milestone", company: "cass", title: "Started at OSU", subtitle: "" },
 ]
 
 /** Outline classes + style: brand gradient for company entries, plain border otherwise. */

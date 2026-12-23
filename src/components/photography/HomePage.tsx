@@ -30,7 +30,7 @@ export function FigmaHomePage() {
             photography gallery
           </h1>
           <p className="max-w-xl text-sm text-muted-foreground">
-            aka my diary — shot on <a href="https://www.usa.canon.com/support/p/eos-rebel-t3i?srsltid=AfmBOoqLJF8nXBPo-cjcAl7g6ZsSfOgR2ydYKpBe9Z9hVebCp0BNLIN2" className="text-link underline decoration-link/40 underline-offset-2 transition-colors hover:decoration-link" target="_blank" rel="noopener noreferrer">eos</a>
+            shot on <a href="https://www.usa.canon.com/support/p/eos-rebel-t3i?srsltid=AfmBOoqLJF8nXBPo-cjcAl7g6ZsSfOgR2ydYKpBe9Z9hVebCp0BNLIN2" className="text-link underline decoration-link/40 underline-offset-2 transition-colors hover:decoration-link" target="_blank" rel="noopener noreferrer">an old eos</a>
           </p>
         </div>
 

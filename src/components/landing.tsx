@@ -23,7 +23,6 @@ export function Landing() {
 
       <div>
         <h1 className="flex items-center gap-3 text-3xl font-medium tracking-tight sm:text-4xl">
-          <img src={logo} alt="" aria-hidden="true" className="h-7 w-7 sm:h-7 sm:w-7" />
           Rahul Vikram
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
