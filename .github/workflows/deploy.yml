@@ -1,9 +1,8 @@
 name: Deploy
 
+# Manual only: Actions tab -> Deploy -> "Run workflow" (pick main). Pushes don't deploy.
 on:
-  push:
-    branches: [main]
-  workflow_dispatch: # manual "Run workflow" button in the Actions tab
+  workflow_dispatch:
 
 # Needed for GitHub OIDC -> AWS role login (no stored AWS keys)
 permissions:
