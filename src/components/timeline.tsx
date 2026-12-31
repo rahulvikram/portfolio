@@ -11,6 +11,8 @@ import dubhacks from "../assets/timeline/dubhacks.jpeg"
 import capstone from "../assets/timeline/capstone.jpg"
 import peak from "../assets/timeline/peak.jpeg"
 import drLogo from "../assets/inline-sections/dr.webp"
+import { TimelineLockGate, TimelineLockTrigger } from "./timeline-lock"
+import { useTimelineLock } from "@/lib/use-timeline-lock"
 
 // brand gradients: Viasat blue/green (brand guide), OSU Beaver Orange, ODOT orange
 // University of Washington purple + metallic gold
@@ -59,9 +61,9 @@ const entries: Entry[] = [
     { date: "June 2026", kind: "milestone", company: "viasat", title: "Joined Viasat", subtitle: "Full-Stack Software Engineer Intern" },
     { date: "June 2026", kind: "milestone", company: "cass", title: "Left CASS", subtitle: "Software Engineering Student Mentor" },
     { date: "June 2026", kind: "photo", gradient: osuGradient, image: capstone, title: "Presenting our senior capstone project @ Engineering Expo!" },
-    { date: "March 2026", kind: "photo", gradient: osuGradient, image: peak, title: "Hike at Mary's Peak in Corvallis..." },
+    { date: "March 2026", kind: "photo", gradient: osuGradient, image: peak, title: "Hike at Mary's Peak..." },
     { date: "May 2025", kind: "milestone", company: "star", title: "Left STAR Lab", subtitle: "Applied AI Research Intern" },
-    { date: "January 2025", kind: "photo", company: "cass", title: "Interning at the Center for Applied Systems and Software.", gallery: cassPhotos },
+    { date: "January 2025", kind: "photo", company: "cass", title: "Interning at CASS!", gallery: cassPhotos },
     { date: "January 2025", kind: "milestone", company: "cass", title: "Joined CASS", subtitle: "Software Engineering Intern" },
     { date: "October 2024", kind: "milestone", company: "star", title: "Joined STAR Lab", subtitle: "Applied AI Research Intern" },
     { date: "January 2024", kind: "photo", gradient: osuGradient, title: "🔒 Studying hard...", gallery: osuPhotos },
@@ -273,10 +275,23 @@ export function Timeline() {
     const scroll = (dir: 1 | -1) =>
         scroller.current?.scrollBy({ left: dir * scroller.current.clientWidth * 0.8, behavior: "smooth" })
 
+    const lock = useTimelineLock()
+
     const navButton = "flex size-7 items-center justify-center border border-border bg-card text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
 
     return (
-        <Section id="timeline" title="Timeline" logo={drLogo}>
+        <Section
+            id="timeline"
+            title="Timeline"
+            titleAddon={<TimelineLockTrigger logo={drLogo} unlocked={lock.unlocked} onOpen={lock.openPuzzle} />}
+        >
+            <TimelineLockGate
+                unlocked={lock.unlocked}
+                open={lock.open}
+                onOpen={lock.openPuzzle}
+                onClose={lock.closePuzzle}
+                onUnlock={lock.unlock}
+            >
             <div className="mb-4 flex items-center justify-between">
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 🌀 scroll to time travel<ArrowRight className="size-3" aria-hidden />
@@ -315,6 +330,7 @@ export function Timeline() {
                     </ol>
                 </div>
             </div>
+            </TimelineLockGate>
         </Section>
     )
 }

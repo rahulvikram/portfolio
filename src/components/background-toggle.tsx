@@ -24,7 +24,7 @@ export function BackgroundToggle({ className = "" }: Readonly<{ className?: stri
       {/* Portal: the navbar's backdrop-blur would otherwise trap position:fixed inside the header. */}
       {on &&
         createPortal(
-          <div aria-hidden className="pointer-events-none fixed inset-0 -z-20 opacity-40 dark:opacity-10">
+          <div aria-hidden className="pointer-events-none fixed inset-0 -z-20 opacity-30 dark:opacity-10">
             <Dither pattern="horizon" colors="var(--muted-foreground)" />
           </div>,
           document.body

@@ -12,7 +12,7 @@ export function Skills() {
                 />
                 <SkillCard
                     title="Frontend Frameworks"
-                    techs={["React", "Next.js", "Vue", "Redux", "Vite", "Vitest", "Zod", "Tailwind", "Cypress", "Playwright", "Phaser"]}
+                    techs={["React", "Next.js", "Vue", "Redux", "Vite", "Zod", "Tailwind", "Cypress", "Playwright"]}
                 />
                 <SkillCard
                     title="Developer Tools"
